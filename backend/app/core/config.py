@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     environment: str = "development"
     database_url: str = "postgresql+psycopg://USER:PASSWORD@localhost:5432/DATABASE_NAME"
+    cors_origins: list[str] = ["http://127.0.0.1:5502", "http://localhost:5502"]
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[2] / ".env",
